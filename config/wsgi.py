@@ -15,11 +15,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
 application = get_wsgi_application()
 
-import os
-from django.core.management import call_command
 
-if not os.path.exists('/tmp/db.sqlite3') or os.path.getsize('/tmp/db.sqlite3') == 0:
-    call_command('migrate', interactive=False)
 
 
 
