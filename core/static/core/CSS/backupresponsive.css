@@ -1,0 +1,220 @@
+@media(max-width:768px){
+
+.footer-container{
+
+flex-direction:column;
+
+}
+
+
+
+.footer-links{
+
+justify-content:space-between;
+
+gap:35px;
+
+}
+
+.newsletter-box input{
+
+width:100%;
+
+}
+
+.newsletter-box{
+
+flex-direction:column;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.pricing-container{
+
+grid-template-columns:1fr;
+
+}
+
+.popular{
+
+transform:none;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.testimonial-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width:768px){
+
+    /* Container */
+    .container{
+        width:90%;
+    }
+
+    /* Navbar */
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px 0;
+        gap:20px;
+    }
+
+    .menu-toggle{
+
+    display:block;
+
+}
+
+.nav-links{
+
+   display:flex;
+    align-items:center;
+    gap:35px;
+}
+
+.nav-links.active{
+
+    display:flex;
+
+}
+
+.nav-btn{
+
+    display:none;
+
+}
+
+.navbar{
+
+    flex-direction:row;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position: relative;
+
+}
+
+.header{
+
+    position:relative;
+
+}
+
+    .nav-btn{
+        display:none;
+    }
+
+    /* Hero */
+    .hero{
+        padding-top:110px;
+    }
+
+    .hero-container{
+        flex-direction:column;
+        text-align:center;
+        gap:50px;
+    }
+
+    .hero-left,
+    .hero-right{
+        width:100%;
+    }
+
+    .hero h1{
+        font-size:40px;
+        line-height: 1.25;
+    }
+
+    .hero-description{
+        max-width:100%;
+        font-size:16px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .dashboard-card{
+        width:100%;
+    }
+
+    /* Trusted */
+    .trusted-logos{
+        gap:25px;
+    }
+
+    /* Features */
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* Showcase */
+    .showcase-content{
+        flex-direction:column;
+    }
+
+    .showcase-left,
+    .showcase-right{
+        width:100%;
+    }
+
+    .showcase-left h2{
+        font-size:36px;
+    }
+
+    /* Statistics */
+    .stats-container{
+        grid-template-columns:1fr;
+    }
+
+    /* Pricing */
+    .pricing-container{
+        grid-template-columns:1fr;
+    }
+
+    .popular{
+        transform:scale(1);
+    }
+
+    /* Testimonials */
+    .testimonial-container{
+        grid-template-columns:1fr;
+    }
+
+    /* Footer */
+    .footer-container{
+        flex-direction:column;
+    }
+
+    .footer-links{
+        gap:30px;
+    }
+
+    .newsletter-box{
+        flex-direction:column;
+    }
+
+    .newsletter-box input{
+        width:100%;
+    }
+
+}

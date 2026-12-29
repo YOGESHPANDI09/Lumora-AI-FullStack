@@ -1,0 +1,339 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#0F172A;
+    color:#fff;
+}
+
+.history-page{
+    display:flex;
+    min-height:100vh;
+}
+
+
+/* ==========================
+   HISTORY SIDEBAR
+========================== */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: #111827;
+    padding: 30px 20px;
+    border-right: 1px solid rgba(255,255,255,.08);
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #7C3AED;
+    font-size: 28px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 18px;
+    box-sizing: border-box;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: .3s;
+}
+
+.sidebar ul li a:visited,
+.sidebar ul li a:active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.sidebar ul li:hover {
+    background: #7C3AED;
+}
+
+.sidebar ul li.active {
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+}
+
+.sidebar ul li.active a {
+    color: #ffffff;
+}
+
+.sidebar ul li:last-child:hover {
+    background: #EF4444;
+}
+
+/* ==========================
+Main
+========================== */
+
+.main-content{
+    flex:1;
+    padding:40px;
+}
+
+header{
+    margin-bottom:35px;
+}
+
+header h1{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#CBD5E1;
+}
+
+/* ==========================
+Search
+========================== */
+
+.search-section{
+    display:flex;
+    gap:15px;
+    margin-bottom:35px;
+}
+
+.search-section input{
+    flex:1;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1E293B;
+    color:white;
+    font-size:16px;
+}
+
+.search-section button{
+    padding:15px 25px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#EF4444;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.search-section button:hover{
+    transform:translateY(-3px);
+}
+
+/* ==========================
+History Grid
+========================== */
+
+.history-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+/* ==========================
+History Card
+========================== */
+
+.history-card{
+
+    background:#1E293B;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    transition:.3s;
+
+}
+
+.history-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.history-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.history-content{
+
+    padding:20px;
+
+}
+
+.history-content h3{
+
+    margin-bottom:10px;
+
+    font-size:20px;
+
+}
+
+.history-content p{
+
+    color:#CBD5E1;
+
+    margin-bottom:8px;
+
+}
+
+.history-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+.history-buttons button{
+
+    flex:1;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+.download-btn{
+
+    background:#06B6D4;
+
+}
+
+.delete-btn{
+
+    background:#EF4444;
+
+}
+
+/* ==========================
+Empty State
+========================== */
+
+.empty-history{
+
+    display:none;
+
+    text-align:center;
+
+    margin-top:100px;
+
+}
+
+.empty-history i{
+
+    font-size:80px;
+
+    color:#7C3AED;
+
+    margin-bottom:20px;
+
+}
+
+.empty-history h2{
+
+    margin-bottom:10px;
+
+}
+
+.empty-history p{
+
+    color:#CBD5E1;
+
+    margin-bottom:25px;
+
+}
+
+.empty-history button{
+
+    padding:15px 30px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(135deg,#7C3AED,#06B6D4);
+
+    font-weight:bold;
+
+}
+
+/* ==========================
+Responsive
+========================== */
+
+@media(max-width:900px){
+
+.sidebar{
+
+display:none;
+
+}
+
+.main-content{
+
+padding:20px;
+
+}
+
+.search-section{
+
+flex-direction:column;
+
+}
+
+header h1{
+
+font-size:28px;
+
+}
+
+}
+

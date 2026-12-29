@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+{% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>History | Lumora AI</title>
+
+    <link rel="stylesheet" href="{% static 'core/CSS/history.css' %}?v=4">
+    <link rel="icon" type="image/png" href="{% static 'core/ASSETS/LumoraAI_Image (3).png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="history-page">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>Lumora AI</h2>
+
+        <ul>
+
+            <li>
+    <a href="/dashboard/">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+</li>
+
+            <li class="active">
+                <a href="/history/">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings/">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li id="logoutBtn">
+                <a href="/logout/">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <header>
+
+            <div>
+
+                <h1>Generation History</h1>
+
+                <p>
+                    View all your previously generated AI images.
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- Search -->
+
+        <section class="search-section">
+
+            <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by prompt...">
+
+            <button id="clearHistory">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Clear All
+
+            </button>
+
+        </section>
+
+        <!-- History -->
+
+        <section
+        id="historyContainer"
+        class="history-grid">
+
+        </section>
+
+        <!-- Empty -->
+
+        <div
+        id="emptyHistory"
+        class="empty-history">
+
+            <i class="fa-regular fa-folder-open"></i>
+
+            <h2>No History Found</h2>
+
+            <p>
+
+                Generate your first AI image from Dashboard.
+
+            </p>
+
+            <button onclick="window.location.href='/dashboard/'">
+
+                Go to Dashboard
+
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+{{ images|json_script:"history-data" }}
+<script src="{% static 'core/JS/history.js' %}?v=6"></script>
+<!-- Universal Lumora AI Modal -->
+<div id="lumoraUniversalModal" class="lumora-modal-overlay" style="display:none;">
+    <div class="lumora-modal-box">
+        <div id="lumoraModalIcon" class="lumora-modal-icon">✨</div>
+        <h3 id="lumoraModalTitle">Lumora AI</h3>
+        <p id="lumoraModalMsg">Message</p>
+        <div class="lumora-modal-actions">
+            <button type="button" id="lumoraModalCancelBtn" class="lumora-btn-cancel" style="display:none;">Cancel</button>
+            <button type="button" id="lumoraModalOkBtn" class="lumora-btn-ok">Got it</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.lumora-modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(5, 8, 20, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.lumora-modal-box {
+    background: #111625;
+    border: 1px solid #00e5ff;
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.25);
+    border-radius: 16px;
+    padding: 28px 34px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    animation: popIn 0.25s ease-out;
+}
+.lumora-modal-icon { font-size: 34px; margin-bottom: 10px; }
+.lumora-modal-box h3 { margin: 0 0 10px; font-size: 20px; color: #00e5ff; }
+.lumora-modal-box p { font-size: 15px; color: #d6dcf0; margin-bottom: 22px; }
+.lumora-modal-actions { display: flex; justify-content: center; gap: 12px; }
+.lumora-btn-ok {
+    background: linear-gradient(90deg, #00d2ff, #6c5ce7);
+    color: #fff; border: none; padding: 10px 26px;
+    border-radius: 25px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.lumora-btn-cancel {
+    background: #1f2937; color: #e2e8f0; border: 1px solid #475569;
+    padding: 10px 24px; border-radius: 25px; font-size: 14px; cursor: pointer;
+}
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<script>
+// Normal Alert Modal (1 button)
+function showSuccessModal(title, message, icon = "✅") {
+    const modal = document.getElementById("lumoraUniversalModal");
+    document.getElementById("lumoraModalIcon").textContent = icon;
+    document.getElementById("lumoraModalTitle").textContent = title;
+    document.getElementById("lumoraModalMsg").textContent = message;
+
+    const okBtn = document.getElementById("lumoraModalOkBtn");
+    const cancelBtn = document.getElementById("lumoraModalCancelBtn");
+    okBtn.textContent = "Got it";
+    cancelBtn.style.display = "none";
+    okBtn.onclick = () => { modal.style.display = "none"; };
+
+    modal.style.display = "flex";
+}
+
+// Confirmation Modal (OK / Cancel buttons)
+function showConfirmModal(title, message, onConfirm, icon = "⚠️", okText = "Yes, Confirm") {
+    const modal = document.getElementById("lumoraUniversalModal");
+    document.getElementById("lumoraModalIcon").textContent = icon;
+    document.getElementById("lumoraModalTitle").textContent = title;
+    document.getElementById("lumoraModalMsg").textContent = message;
+
+    const okBtn = document.getElementById("lumoraModalOkBtn");
+    const cancelBtn = document.getElementById("lumoraModalCancelBtn");
+    okBtn.textContent = okText;
+    cancelBtn.style.display = "inline-block";
+
+    okBtn.onclick = () => {
+        modal.style.display = "none";
+        if (typeof onConfirm === "function") onConfirm();
+    };
+    cancelBtn.onclick = () => {
+        modal.style.display = "none";
+    };
+
+    modal.style.display = "flex";
+}
+</script>
+
+</body>
+
+</html>

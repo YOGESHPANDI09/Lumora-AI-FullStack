@@ -1,0 +1,603 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#0F172A;
+    color:#fff;
+}
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    padding:30px 20px;
+    border-right:1px solid rgba(255,255,255,.08);
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:28px;
+    color:#7C3AED;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+
+    padding:15px 18px;
+    margin-bottom:12px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.sidebar ul li i{
+    margin-right:12px;
+}
+
+.sidebar ul li:hover{
+    background:#7C3AED;
+}
+
+.sidebar ul li.active{
+    background:linear-gradient(135deg,#7C3AED,#06B6D4);
+    .sidebar ul li a,
+.sidebar ul li a:link,
+.sidebar ul li a:visited,
+.sidebar ul li a:active {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.sidebar ul li a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.sidebar ul li.active a {
+    color: #ffffff;
+}
+
+.sidebar ul li:last-child:hover {
+    background: #EF4444;
+}
+}
+.sidebar ul li:last-child:hover{
+    background:#ef4444;
+}
+/* Main */
+
+.main-content{
+    flex:1;
+    padding:40px;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.profile{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#7C3AED;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    gap:10px;
+}
+
+/* Prompt Card */
+
+.prompt-card{
+    background:#1E293B;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.prompt-card h2{
+    margin-bottom:20px;
+}
+
+.prompt-card textarea{
+    width:100%;
+    height:170px;
+    resize:none;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    padding:18px;
+    font-size:16px;
+    font-family:'Space Grotesk',sans-serif;
+    background:#0F172A;
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+}
+
+.buttons button{
+    padding:14px 30px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    color:#fff;
+    background:linear-gradient(135deg,#7C3AED,#06B6D4);
+    transition:.3s;
+}
+
+.buttons button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(124,58,237,.45);
+}
+
+/* Stats */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:#1E293B;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card h3{
+    margin-bottom:12px;
+    color:#CBD5E1;
+}
+
+.card p{
+    font-size:32px;
+    font-weight:700;
+    color:#7C3AED;
+}
+
+/* Recent */
+
+.recent h2{
+    margin-bottom:20px;
+}
+
+.recent-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.recent-card{
+    height:180px;
+    border-radius:18px;
+    background:#1E293B;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.recent-card:hover{
+    transform:scale(1.03);
+    background:#7C3AED;
+}
+
+.recent-card{
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.recent-card h3{
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.recent-card p{
+    color:#CBD5E1;
+    font-size:15px;
+}
+
+/* ==========================
+AI Generator
+========================== */
+
+.generator-section{
+
+    margin:35px 0;
+
+}
+
+.generator-card{
+
+    background:#1E293B;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.generator-card label{
+
+    font-weight:600;
+
+}
+
+.generator-card textarea{
+
+    min-height:130px;
+
+    resize:none;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#0F172A;
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+.generator-card select{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#0F172A;
+
+    color:white;
+
+}
+
+.generator-card button{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    background:linear-gradient(135deg,#7C3AED,#06B6D4);
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.generator-card button:hover{
+
+    transform:scale(1.02);
+
+}
+
+/* ==========================
+Generated Images
+========================== */
+
+.generated-images{
+
+    margin-top:40px;
+
+}
+
+.result-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:20px;
+
+}
+
+.result-card{
+
+    background:#1E293B;
+
+    padding:20px;
+
+    border-radius:18px;
+
+}
+
+.result-card img{
+
+    width:100%;
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+
+}
+
+.result-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.result-card p{
+
+    color:#CBD5E1;
+
+    margin-bottom:10px;
+
+}
+
+.card-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.card-buttons button{
+
+    flex:1;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    color:white;
+
+}
+
+.download-btn{
+
+    background:#06B6D4;
+
+}
+
+.delete-btn{
+
+    background:#EF4444;
+
+}
+
+/* =================================
+   DASHBOARD MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar ul li {
+        margin-bottom: 0;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .sidebar ul li i {
+        margin-right: 5px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    header {
+        margin-bottom: 25px;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    header p {
+        font-size: 14px;
+        margin-top: 6px;
+    }
+
+    .profile {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+
+    .prompt-card {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .prompt-card textarea {
+        height: 140px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .generator-section {
+        margin-top: 25px;
+    }
+
+    .generator-card {
+        width: 100%;
+    }
+
+    .generator-card textarea,
+    .generator-card select,
+    .generator-card button {
+        width: 100%;
+    }
+
+    .result-container {
+        grid-template-columns: 1fr;
+    }
+
+    .recent-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Lumora AI + Profile */
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.sidebar-logo h2 {
+    margin: 0;
+}
+
+/* Profile Icon */
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+
+    color: white;
+    font-size: 18px;
+
+    cursor: default;
+    pointer-events: none;
+}
+
+.sidebar .sidebar-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-bottom: 40px !important;
+}
+
+.sidebar .sidebar-logo h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.sidebar .sidebar-logo .profile-icon {
+    position: static !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 50% !important;
+
+    background: linear-gradient(135deg, #7C3AED, #06B6D4) !important;
+
+    color: white !important;
+    font-size: 18px !important;
+
+    cursor: default !important;
+    pointer-events: none !important;
+}
